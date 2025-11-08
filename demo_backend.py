@@ -53,9 +53,6 @@ async def extract_audio(filename, start=0.0):
     except RuntimeError as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-    https_url = f'https://{bucket}.s3.amazonaws.com/{s3_key}'
-    s3_uri = f's3://{bucket}/{s3_key}'
-
     # Cleanup local temp files
     if os.path.exists(local_mp3_path):
         os.remove(local_mp3_path)
